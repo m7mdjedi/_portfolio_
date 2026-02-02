@@ -3,94 +3,798 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
+    <title>Projects | Frontend Portfolio</title>
+    <style>
+      :root {
+        --bg: #0f1115;
+        --panel: #161a22;
+        --text: #e6eaf2;
+        --muted: #a8b0c2;
+        --accent: #4c8dff;
+        --accent-2: #6fe3d6;
+        --line: rgba(230, 234, 242, 0.08);
+        --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", "SF Pro Text", "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      .bg-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+      }
+
+      header {
+        padding: 72px 8vw 40px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .hero-media {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hero-media img {
+        width: 220px;
+        height: 280px;
+        border-radius: 18px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+      }
+
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 0.72rem;
+        color: var(--accent-2);
+        text-shadow: 0 0 14px rgba(111, 227, 214, 0.25);
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+        margin: 16px 0 12px;
+        color: #f2f5ff;
+        text-shadow: 0 2px 18px rgba(76, 141, 255, 0.25);
+      }
+
+      .title-accent {
+        display: block;
+        font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+        font-weight: 500;
+        color: var(--accent);
+        letter-spacing: 0.02em;
+        text-shadow: none;
+      }
+
+      .lede {
+        max-width: 820px;
+        color: #c5ccda;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+
+      main {
+        padding: 0 8vw 80px;
+        display: grid;
+        gap: 28px;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 10px;
+      }
+
+      .intro-panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .intro-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+      }
+
+      .intro-card h3 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+      }
+
+      .intro-card p {
+        margin: 0;
+        color: #c3cada;
+        line-height: 1.6;
+      }
+
+      .pill-list {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .pill-list li {
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+
+      .skill-card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+
+      .skill-card h3 {
+        margin: 0 0 10px;
+        font-size: 1.05rem;
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 24px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: var(--line);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.32s ease-out;
+      }
+
+      .timeline.revealed::before {
+        transform: scaleY(1);
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 16px;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -2px;
+        top: 6px;
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px rgba(76, 141, 255, 0.12);
+      }
+
+      .section-head h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        transform: translateY(8px);
+        opacity: 0;
+        animation: rise 0.36s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        transition: border-color 0.18s ease-out, box-shadow 0.18s ease-out, transform 0.18s ease-out;
+      }
+
+      .card:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+
+      .card:nth-child(3) {
+        animation-delay: 0.16s;
+      }
+
+      .card:nth-child(4) {
+        animation-delay: 0.24s;
+      }
+
+      .card:hover {
+        transform: translateY(0);
+        border-color: rgba(76, 141, 255, 0.35);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+      }
+
+      .card:hover .project-title {
+        color: var(--accent);
+      }
+
+      .project-title {
+        font-size: 1.4rem;
+        margin: 0 0 8px;
+        color: #f0f4ff;
+      }
+
+      .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+
+      .tag {
+        border: 1px solid rgba(230, 234, 242, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-family: "JetBrains Mono", "SFMono-Regular", "Consolas", monospace;
+      }
+
+      .project-desc {
+        line-height: 1.6;
+        color: #c3cada;
+        margin-bottom: 18px;
+      }
+
+      .project-why {
+        color: #e9eef8;
+        font-weight: 600;
+        margin: 0 0 16px;
+      }
+
+      .toggle {
+        appearance: none;
+        border: 1px solid rgba(230, 234, 242, 0.16);
+        background: transparent;
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.18s ease-out, border-color 0.18s ease-out;
+      }
+
+      .toggle:hover {
+        color: var(--accent);
+        border-color: rgba(76, 141, 255, 0.35);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.32s ease-out, transform 0.32s ease-out;
+      }
+
+      .reveal.revealed {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .cta {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 14px;
+      }
+
+      .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .soft-line {
+        color: #b2bbce;
+        font-size: 0.95rem;
+      }
+
+      .highlights {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 20px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .highlights li {
+        padding-left: 18px;
+        position: relative;
+      }
+
+      .highlights li::before {
+        content: "*";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text);
+        background: transparent;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid rgba(230, 234, 242, 0.16);
+        position: relative;
+        overflow: hidden;
+        transition: color 0.18s ease-out, border-color 0.18s ease-out;
+      }
+
+      .btn-icon {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+        filter: brightness(0) invert(1);
+      }
+
+      .btn.secondary {
+        color: var(--muted);
+        border: 1px solid rgba(230, 234, 242, 0.08);
+      }
+
+      .btn::after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        bottom: 6px;
+        width: calc(100% - 28px);
+        height: 1px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.18s ease-out;
+      }
+
+      .btn:hover {
+        color: var(--accent);
+        border-color: rgba(76, 141, 255, 0.35);
+      }
+
+      .btn:hover::after {
+        transform: scaleX(1);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid rgba(76, 141, 255, 0.35);
+        outline-offset: 2px;
+      }
+
+      footer {
+        padding: 40px 8vw 60px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        background: #12151c;
+      }
+
+      @keyframes rise {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        header {
+          padding: 56px 8vw 32px;
+        }
+
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: left;
+        }
+
+        .hero-media img {
+          width: 180px;
+          height: 220px;
+        }
+
+        .project-meta {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .cta-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .cta-actions .btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
+    <canvas class="bg-canvas" id="bg-canvas"></canvas>
+    <div class="page">
+      <header>
+        <div class="hero">
+          <div>
+            <div class="eyebrow">Portfolio Introduction</div>
+            <h1>
+              Mouhammad Aljedi
+              <span class="title-accent">Frontend engineer building clear, reliable, scalable interfaces.</span>
+            </h1>
+            <p class="lede">
+              Software developer specializing in frontend development with React, with hands-on experience delivering responsive,
+              production-ready web applications. Ranked 4th in my university graduation cohort and represented Syria at the Africa &
+              Arab Collegiate Programming Championship (ACPC), which shaped my structured approach to problem-solving.
+            </p>
+          </div>
+          <div class="hero-media">
+            <img src="CV Picture.jpeg" alt="Mouhammad Aljedi portrait" />
+          </div>
+        </div>
+      </header>
+
+    <main>
+      <section class="intro-panel reveal">
+        <div class="intro-grid">
+          <div class="intro-card">
+            <h3>Built in real domains</h3>
+            <p>
+              Healthcare, education, hospitality, and social platforms, focused on clean architecture, reusable components, and
+              reliable user experiences.
+            </p>
+          </div>
+          <div class="intro-card">
+            <h3>Teaching + leadership</h3>
+            <p>
+              Experience leading Python courses, which strengthened my ability to write clear code and communicate complex ideas.
+            </p>
+          </div>
+          <div class="intro-card">
+            <h3>Engineering values</h3>
+            <p>
+              I prioritize simplicity, performance, and maintainability building software that stays understandable as it grows.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-head reveal">
+        <div class="eyebrow">How I Approach Problems</div>
+        <h2>Structured thinking, calm execution.</h2>
+        <ul class="pill-list">
+          <li>I break problems into small, testable parts before writing code.</li>
+          <li>I prefer predictable state and clear data flow over clever tricks.</li>
+          <li>I value readability and long-term maintainability.</li>
+          <li>Competitive programming trained me to think under constraints.</li>
+        </ul>
+      </section>
+
+      <section class="section-head reveal">
+        <div class="eyebrow">Projects</div>
+        <h2>Frontend systems built with product discipline.</h2>
+        <p class="lede">
+          A focused selection of production-ready web applications. Each project emphasizes clear component design, reliable
+          state handling, and UI performance across devices.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card reveal">
+          <h2 class="project-title">Doctor Clinic Management System</h2>
+          <div class="project-meta">
+            <span>Doctor-Clinic</span>
+            <span class="tag">React</span>
+            <span class="tag">Responsive UI</span>
+            <span class="tag">Clinic operations</span>
+          </div>
+          <p class="project-desc">
+            Clinic operations platform focused on reliable scheduling, patient workflows, and consistent UX across devices.
+          </p>
+          <p class="project-why">Why this project matters: reduces friction in real clinic workflows with clarity and error prevention.</p>
+          <ul class="highlights">
+            <li>Appointment creation and cancellation logic with predictable state.</li>
+            <li>Patient record management with clean data flow.</li>
+            <li>Maintainable component architecture optimized for scale.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://doctor-clinic-ashy.vercel.app/" target="_blank" rel="noreferrer">Live demo</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="project-title">Social Posts Platform</h2>
+          <div class="project-meta">
+            <span>Posts Project</span>
+            <span class="tag">Component Reuse</span>
+            <span class="tag">State Logic</span>
+            <span class="tag">Social UX</span>
+          </div>
+          <p class="project-desc">
+            Social interaction app centered on real-time UI updates, reusable components, and clean state flow.
+          </p>
+          <p class="project-why">Why this project matters: delivers fast feedback loops that keep conversations fluid.</p>
+          <ul class="highlights">
+            <li>Post and comment creation flows with immediate feedback.</li>
+            <li>Live UI updates without refresh or navigation.</li>
+            <li>Clear separation of view components and logic.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://postprojects-idi3.vercel.app/" target="_blank" rel="noreferrer">Live demo</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="project-title">Amal Virtual School Platform</h2>
+          <div class="project-meta">
+            <span>Amal School</span>
+            <span class="tag">Multi-page</span>
+            <span class="tag">Accessibility</span>
+            <span class="tag">Education</span>
+          </div>
+          <p class="project-desc">
+            Multi-page school site built for clarity, scalable layout patterns, and accessible navigation.
+          </p>
+          <p class="project-why">Why this project matters: makes educational content easy to find and consume across devices.</p>
+          <ul class="highlights">
+            <li>Consistent design language across multiple pages.</li>
+            <li>Structured navigation for educational content.</li>
+            <li>Optimized layouts for performance and readability.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://private-school-1epv.vercel.app/" target="_blank" rel="noreferrer">Live demo</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h2 class="project-title">Emar Hotel Website</h2>
+          <div class="project-meta">
+            <span>Emar Hotel</span>
+            <span class="tag">Hospitality</span>
+            <span class="tag">UI Clarity</span>
+            <span class="tag">Hospitality</span>
+          </div>
+          <p class="project-desc">
+            Hospitality site designed for clear content hierarchy, reusable UI blocks, and fast load performance.
+          </p>
+          <p class="project-why">Why this project matters: helps guests find services quickly with a calm, clear layout.</p>
+          <ul class="highlights">
+            <li>Fully responsive design across all screen sizes.</li>
+            <li>Content structure tailored for hotel services.</li>
+            <li>Reusable UI components with visual clarity.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="https://emar-hotel-z3rk.vercel.app/" target="_blank" rel="noreferrer">Live demo</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-head reveal">
+        <div class="eyebrow">What I'm Good At</div>
+        <h2>Strengths that compound with scale.</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Core Strengths</h3>
+            <ul class="highlights">
+              <li>React component architecture</li>
+              <li>State management and UI logic</li>
+              <li>Responsive layouts and accessibility</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Problem Solving</h3>
+            <ul class="highlights">
+              <li>Algorithms and data structures</li>
+              <li>Debugging complex logic</li>
+              <li>Performance-aware development</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-head reveal">
+        <div class="eyebrow">Timeline</div>
+        <h2>Progress over time.</h2>
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <strong>2020-2024</strong> -- IT degree, ranked 4th in the graduation cohort.
+          </div>
+          <div class="timeline-item">
+            <strong>ACPC</strong> -- National-level competitive programming representation for Syria.
+          </div>
+          <div class="timeline-item">
+            <strong>2024</strong> -- Freelance React developer.
+          </div>
+          <div class="timeline-item">
+            <strong>2025</strong> -- Python Instructor & Team Lead.
+          </div>
+        </div>
+      </section>
+
+      <section class="cta reveal">
+        <h2>Interested in working together or discussing a role?</h2>
+        <div class="cta-actions">
+          <a class="btn" href="mailto:m7mdjedi5@gmail.com">Email me</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/mohammad-aljedi-8a67891b2/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn" href="https://wa.me/963982993834" target="_blank" rel="noreferrer">
+            <img class="btn-icon" src="whatsapp.png" alt="WhatsApp" />
+            WhatsApp
+          </a>
+          <a class="btn secondary" href="Mohammad Aljedi.pdf" download>
+            <img class="btn-icon" src="download.png" alt="Download CV" />
+            Download CV
+          </a>
+        </div>
+      </section>
+    </main>
+
+      <footer>
+        <div class="soft-line"> Built for hiring managers who want signal: clear architecture, stable state, and UI polish that survives real usage.
+</div>
+      </footer>
+    </div>
+
+    <script>
+      const tags = document.querySelectorAll(".tag");
+      tags.forEach((tag, index) => {
+        tag.style.transitionDelay = `${index * 40}ms`;
+      });
+
+      const revealElements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      revealElements.forEach((el, index) => {
+        el.style.transitionDelay = `${index * 90}ms`;
+        observer.observe(el);
+      });
+
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      const palette = ["#4c8dff", "#6fe3d6", "#8f6bff", "#4cffc7"];
+
+      const resizeCanvas = () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      };
+
+      const createParticles = (count) => {
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.4,
+          vy: (Math.random() - 0.5) * 0.4,
+          radius: 1.2 + Math.random() * 2.2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        }));
+      };
+
+      const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = "#0f1115";
+        ctx.fillRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -40) p.x = width + 40;
+          if (p.x > width + 40) p.x = -40;
+          if (p.y < -40) p.y = height + 40;
+          if (p.y > height + 40) p.y = -40;
+
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 0.7;
+          ctx.shadowBlur = 14;
+          ctx.shadowColor = p.color;
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 0.35;
+        ctx.shadowBlur = 0;
+        for (let i = 0; i < particles.length; i += 1) {
+          for (let j = i + 1; j < particles.length; j += 1) {
+            const a = particles[i];
+            const b = particles[j];
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.strokeStyle = a.color;
+              ctx.lineWidth = 0.6;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(draw);
+      };
+
+      resizeCanvas();
+      createParticles(Math.min(120, Math.floor(window.innerWidth / 10)));
+      draw();
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        createParticles(Math.min(120, Math.floor(window.innerWidth / 10)));
+      });
+    </script>
   </body>
 </html>
